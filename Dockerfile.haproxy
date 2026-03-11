@@ -1,0 +1,26 @@
+FROM haproxy:2.8
+
+USER root
+
+# Install Python for the switch API
+RUN apt-get update && \
+    apt-get install -y python3 supervisor && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+# Copy HAProxy config
+COPY haproxy.cfg /usr/local/etc/haproxy/haproxy.cfg
+COPY backend.map /etc/haproxy/backend.map
+
+# Copy the switch API script
+COPY haproxy_switch.py /usr/local/bin/haproxy_switch.py
+RUN chmod +x /usr/local/bin/haproxy_switch.py
+
+# Create supervisor config to run both HAProxy and the switch API
+RUN mkdir -p /var/log/supervisor
+COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
+
+# Expose HAProxy ports and switch API port
+EXPOSE 3308 8404 8888
+
+CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]

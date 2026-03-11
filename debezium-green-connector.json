@@ -1,0 +1,20 @@
+{
+  "name": "mysql-green-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.mysql.MySqlConnector",
+    "tasks.max": "1",
+    "database.hostname": "mysql-green",
+    "database.port": "3306",
+    "database.user": "debezium",
+    "database.password": "dbzpass",
+    "database.server.id": "184055",
+    "topic.prefix": "mysql-green",
+    "database.include.list": "testdb",
+    "table.include.list": "testdb.sequences",
+    "schema.history.internal.kafka.bootstrap.servers": "kafka-cdc:9092",
+    "schema.history.internal.kafka.topic": "schema-changes.green",
+    "include.schema.changes": "false",
+    "snapshot.mode": "schema_only",
+    "time.precision.mode": "connect"
+  }
+}
